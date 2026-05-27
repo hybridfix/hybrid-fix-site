@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hybrid-Fix | Chicago's Premier Hybrid Battery Specialists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a9e5c;
+    --green-light: #22c573;
+    --green-dark: #0f5c35;
+    --black: #0a0a0a;
+    --offwhite: #f5f3ef;
+    --warm-gray: #e8e4de;
+    --text-muted: #6b6660;
+    --accent-yellow: #f0c14b;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--black);
+    color: var(--offwhite);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--offwhite);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+
+  .nav-logo span {
+    color: var(--green-light);
+  }
+
+  .nav-dot {
+    width: 8px; height: 8px;
+    background: var(--green-light);
+    border-radius: 50%;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(245,243,239,0.65);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--offwhite); }
+
+  .nav-cta {
+    background: var(--green);
+    color: var(--offwhite) !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 4px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--green-light) !important; color: var(--black) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(26,158,92,0.15) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(26,158,92,0.08) 0%, transparent 60%);
+  }
+
+  .hero-grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(26,158,92,0.15);
+    border: 1px solid rgba(26,158,92,0.35);
+    color: var(--green-light);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--green-light);
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: rgba(245,243,239,0.65);
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+
+  .btn-primary:hover { background: var(--green-light); color: var(--black); transform: translateY(-2px); }
+
+  .btn-ghost {
+    color: var(--offwhite);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    border-bottom: 1px solid rgba(245,243,239,0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--green-light); color: var(--green-light); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--offwhite);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 0.3rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* Hero visual panel */
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; justify-content: flex-end;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .battery-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 20px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    backdrop-filter: blur(10px);
+  }
+
+  .battery-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .battery-indicator {
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .battery-icon {
+    position: relative;
+    width: 60px; height: 30px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 5px;
+    display: flex; align-items: center; padding: 3px;
+    gap: 2px;
+  }
+
+  .battery-icon::after {
+    content: '';
+    position: absolute; right: -8px; top: 50%;
+    transform: translateY(-50%);
+    width: 5px; height: 12px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .battery-cell {
+    flex: 1; height: 100%;
+    border-radius: 2px;
+    background: var(--green-light);
+    animation: flicker 3s ease-in-out infinite;
+  }
+
+  .battery-cell:nth-child(2) { animation-delay: 0.3s; }
+  .battery-cell:nth-child(3) { opacity: 0.3; background: rgba(240,193,75,0.6); animation: none; }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+
+  .battery-status {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent-yellow);
+  }
+
+  .diag-rows {
+    display: flex; flex-direction: column; gap: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  .diag-row {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .diag-name {
+    font-size: 0.82rem;
+    color: rgba(245,243,239,0.6);
+    font-weight: 500;
+  }
+
+  .diag-bar-wrap {
+    flex: 1; margin: 0 1rem;
+    height: 4px; background: rgba(255,255,255,0.08);
+    border-radius: 4px; overflow: hidden;
+  }
+
+  .diag-bar {
+    height: 100%; border-radius: 4px;
+    background: var(--green);
+  }
+
+  .diag-val {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--offwhite);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  .card-cta {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--green);
+    border-radius: 10px;
+    padding: 1.1rem 1.4rem;
+    cursor: pointer;
+  }
+
+  .card-cta-text {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .card-cta-phone {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--green-dark);
+    padding: 0.75rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 1px solid rgba(26,158,92,0.3);
+    border-bottom: 1px solid rgba(26,158,92,0.3);
+  }
+
+  .ticker-inner {
+    display: inline-flex; gap: 4rem;
+    animation: ticker 20s linear infinite;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .ticker-item {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(245,243,239,0.7);
+    display: inline-flex; align-items: center; gap: 0.8rem;
+  }
+
+  .ticker-item span { color: var(--green-light); }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 1.2rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-body {
+    color: rgba(245,243,239,0.65);
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .chicago-callout {
+    background: rgba(26,158,92,0.1);
+    border-left: 3px solid var(--green);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+    margin-top: 2rem;
+    font-size: 0.95rem;
+    color: rgba(245,243,239,0.8);
+    font-style: italic;
+  }
+
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .feature-list li {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.95rem;
+    color: rgba(245,243,239,0.8);
+  }
+
+  .check {
+    width: 22px; height: 22px; min-width: 22px;
+    border-radius: 50%;
+    background: rgba(26,158,92,0.2);
+    border: 1px solid var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    color: var(--green-light);
+  }
+
+  /* About visual */
+  .about-visual {
+    display: grid;
+    grid-template-rows: auto auto;
+    gap: 1.2rem;
+  }
+
+  .map-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    height: 220px;
+    position: relative;
+  }
+
+  .map-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #0f1a14 0%, #0a1a10 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+
+  /* Chicago skyline SVG */
+  .skyline {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    opacity: 0.3;
+  }
+
+  .map-label {
+    position: absolute; top: 1rem; left: 1rem;
+    background: rgba(10,10,10,0.8);
+    border: 1px solid rgba(26,158,92,0.4);
+    border-radius: 6px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--green-light);
+    letter-spacing: 0.05em;
+  }
+
+  .service-area-dots {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .pulse-ring {
+    position: relative;
+    width: 16px; height: 16px;
+  }
+
+  .pulse-ring::before, .pulse-ring::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--green-light);
+    animation: ring-pulse 2.5s ease-out infinite;
+  }
+
+  .pulse-ring::after { animation-delay: 1.25s; }
+
+  .pulse-center {
+    position: absolute; inset: 3px;
+    background: var(--green-light);
+    border-radius: 50%;
+  }
+
+  @keyframes ring-pulse {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(5); opacity: 0; }
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .info-tile {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1.4rem;
+  }
+
+  .info-tile-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+
+  .info-tile-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .info-tile-body {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── SERVICES / RATES ── */
+  #services {
+    padding: 8rem 4rem;
+    background: rgba(255,255,255,0.015);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .services-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .services-header .section-title { margin-bottom: 0.8rem; }
+
+  .services-header .section-body { max-width: 520px; margin: 0 auto; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 960px;
+    margin: 0 auto 3rem;
+  }
+
+  .pricing-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 2.2rem;
+    position: relative;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+
+  .pricing-card:hover {
+    border-color: rgba(26,158,92,0.4);
+    transform: translateY(-4px);
+  }
+
+  .pricing-card.featured {
+    border-color: var(--green);
+    background: rgba(26,158,92,0.07);
+  }
+
+  .featured-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--green);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.9rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .pricing-car {
+    font-size: 2rem; margin-bottom: 0.5rem;
+  }
+
+  .pricing-model {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .pricing-years {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .pricing-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem;
+    color: var(--offwhite);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .pricing-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 1.8rem;
+  }
+
+  .pricing-includes {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+
+  .pricing-includes li {
+    font-size: 0.82rem;
+    color: rgba(245,243,239,0.7);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .pricing-includes li::before {
+    content: '✓';
+    color: var(--green-light);
+    font-weight: 700;
+    font-size: 0.75rem;
+  }
+
+  .diag-card {
+    max-width: 960px;
+    margin: 0 auto;
+    background: rgba(240,193,75,0.06);
+    border: 1px solid rgba(240,193,75,0.25);
+    border-radius: 14px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .diag-info { display: flex; align-items: center; gap: 1.2rem; }
+
+  .diag-emoji { font-size: 2rem; }
+
+  .diag-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.2rem; }
+
+  .diag-desc { font-size: 0.82rem; color: var(--text-muted); }
+
+  .diag-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--accent-yellow);
+  }
+
+  /* ── PROCESS ── */
+  #process {
+    padding: 8rem 4rem;
+  }
+
+  .process-header {
+    margin-bottom: 4rem;
+    max-width: 540px;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .step {
+    background: var(--black);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .step:hover { background: rgba(255,255,255,0.03); }
+
+  .step-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 4rem;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+
+  .step-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .step-body {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── CTA STRIP ── */
+  #cta {
+    margin: 0 4rem 8rem;
+    background: linear-gradient(135deg, var(--green-dark) 0%, #0d4028 100%);
+    border-radius: 24px;
+    padding: 5rem 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -80px;
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    background: rgba(26,158,92,0.25);
+    filter: blur(80px);
+  }
+
+  .cta-content { position: relative; z-index: 1; }
+
+  .cta-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    margin-bottom: 0.8rem;
+    line-height: 1.1;
+  }
+
+  .cta-body {
+    color: rgba(245,243,239,0.75);
+    font-size: 1rem;
+    max-width: 460px;
+    line-height: 1.7;
+  }
+
+  .cta-actions {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; gap: 1rem;
+    align-items: flex-end;
+  }
+
+  .cta-phone {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    color: var(--offwhite);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  .cta-phone:hover { color: var(--green-light); }
+
+  .cta-sub {
+    font-size: 0.8rem;
+    color: rgba(245,243,239,0.5);
+    text-align: right;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--offwhite);
+  }
+
+  .footer-brand span { color: var(--green-light); }
+
+  .footer-info {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 3rem; }
+    .hero-visual { justify-content: center; }
+    #about { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+    #services { padding: 5rem 1.5rem; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    #process { padding: 5rem 1.5rem; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    #cta { margin: 0 1.5rem 5rem; padding: 3rem 2rem; flex-direction: column; }
+    .cta-actions { align-items: flex-start; }
+    .cta-sub { text-align: left; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    .footer-info { text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-dot"></div>
+    <span>Hybrid</span>Fix
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Rates</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#cta" class="nav-cta">Call Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span>🔋</span>
+      Chicago's Hybrid Battery Specialists
+    </div>
+
+    <h1 class="hero-title">
+      Toyota/Lexus Hybrid Battery<br>
+      <em>Warning Light?</em><br>
+      We Fix It.
+    </h1>
+
+    <p class="hero-subtitle">
+      Don't pay dealer prices. Chicago's trusted mobile hybrid battery reconditioning service — same or next-day, at a fraction of the cost.
+    </p>
+
+    <div class="hero-actions">
+      <a href="tel:8722229448" class="btn-primary">📞 Call for FREE Consultation</a>
+      <a href="#services" class="btn-ghost">See our rates →</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">$449</div>
+        <div class="stat-label">Starting price</div>
+      </div>
+      <div>
+        <div class="stat-num">60 Day</div>
+        <div class="stat-label">Warranty included</div>
+      </div>
+      <div>
+        <div class="stat-num">Same Day</div>
+        <div class="stat-label">Mobile service</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="battery-card">
+      <div class="battery-label">Live Diagnostic Report</div>
+
+      <div class="battery-indicator">
+        <div class="battery-icon">
+          <div class="battery-cell"></div>
+          <div class="battery-cell"></div>
+          <div class="battery-cell"></div>
+        </div>
+        <div class="battery-status">⚠ HV Battery Service</div>
+      </div>
+
+      <div class="diag-rows">
+        <div class="diag-row">
+          <span class="diag-name">Cell Voltage</span>
+          <div class="diag-bar-wrap"><div class="diag-bar" style="width:62%"></div></div>
+          <span class="diag-val">62%</span>
+        </div>
+        <div class="diag-row">
+          <span class="diag-name">Pack Temp</span>
+          <div class="diag-bar-wrap"><div class="diag-bar" style="width:81%"></div></div>
+          <span class="diag-val">81%</span>
+        </div>
+        <div class="diag-row">
+          <span class="diag-name">SOH (State of Health)</span>
+          <div class="diag-bar-wrap"><div class="diag-bar" style="width:44%; background: #e05c5c;"></div></div>
+          <span class="diag-val" style="color:#e05c5c">44%</span>
+        </div>
+        <div class="diag-row">
+          <span class="diag-name">Cell Balance</span>
+          <div class="diag-bar-wrap"><div class="diag-bar" style="width:38%; background: #e05c5c;"></div></div>
+          <span class="diag-val" style="color:#e05c5c">38%</span>
+        </div>
+      </div>
+
+      <div class="card-cta">
+        <div>
+          <div class="card-cta-text">Call for FREE Diagnosis</div>
+          <div class="card-cta-phone">📲 (872) 222-9448</div>
+        </div>
+        <span style="font-size:1.4rem">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Toyota Prius 2004-2018<span>✦</span></span>
+    <span class="ticker-item">Toyota Prius C / V<span>✦</span></span>
+    <span class="ticker-item">Toyota Camry Hybrid <span>✦</span></span>
+    <span class="ticker-item">Lexus CT200h <span>✦</span></span>
+    <span class="ticker-item">Lexus ES300h <span>✦</span></span>
+    <span class="ticker-item">Mobile Service Citywide <span>✦</span></span>
+    <span class="ticker-item">60-Day Warranty <span>✦</span></span>
+    <span class="ticker-item">OEM Quality Parts <span>✦</span></span>
+    <!-- repeat for seamless loop -->
+    <span class="ticker-item">Toyota Prius <span>✦</span></span>
+    <span class="ticker-item">Toyota Camry Hybrid <span>✦</span></span>
+    <span class="ticker-item">Lexus CT200h <span>✦</span></span>
+    <span class="ticker-item">Lexus ES300h <span>✦</span></span>
+    <span class="ticker-item">Mobile Service Citywide <span>✦</span></span>
+    <span class="ticker-item">60-Day Warranty <span>✦</span></span>
+    <span class="ticker-item">OEM Quality Parts <span>✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-content">
+    <div class="section-label">Chicago's Own</div>
+    <h2 class="section-title">Your Hybrid Doesn't Have to Die at the Dealer's Price</h2>
+    <p class="section-body">
+      Hybrid vehicles are engineered to outlast conventional gas cars — but only when the battery is healthy. Too many Chicago drivers are told they need a $4,000+ dealer replacement when professional reconditioning can restore full performance at a fraction of the cost.
+    </p>
+    <p class="section-body">
+      We specialize exclusively in Toyota and Lexus hybrid battery systems. Mobile service means we come to your home, office, or wherever your car is parked.
+    </p>
+
+    <ul class="feature-list" style="margin-bottom: 1.5rem;">
+      <li><span class="check">✓</span> Professional battery reconditioning with OEM-grade cells</li>
+      <li><span class="check">✓</span> Mobile service — we come to you anywhere in Chicagoland</li>
+      <li><span class="check">✓</span> Full diagnostics, installation & 60-day warranty included</li>
+      <li><span class="check">✓</span> Save 60–80% vs. dealership replacement</li>
+      <li><span class="check">✓</span> Usually available same day or next day</li>
+    </ul>
+
+    <div class="chicago-callout">
+      "Serving all of Chicago and surrounding suburbs — from Lincoln Park to Oak Park, Evanston to Naperville."
+    </div>
+  </div>
+
+  <div class="about-visual">
+    <div class="map-card">
+      <div class="map-placeholder">
+        <!-- Chicago skyline SVG -->
+        <svg class="skyline" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" fill="rgba(26,158,92,0.5)">
+          <!-- Willis Tower -->
+          <rect x="100" y="30" width="30" height="170"/>
+          <rect x="107" y="10" width="16" height="25"/>
+          <rect x="113" y="0" width="4" height="15"/>
+          <!-- John Hancock -->
+          <polygon points="210,40 230,40 235,170 205,170"/>
+          <!-- Other buildings -->
+          <rect x="250" y="70" width="40" height="130"/>
+          <rect x="300" y="90" width="25" height="110"/>
+          <rect x="330" y="60" width="35" height="140"/>
+          <rect x="370" y="100" width="20" height="100"/>
+          <rect x="395" y="80" width="30" height="120"/>
+          <rect x="430" y="50" width="45" height="150"/>
+          <rect x="440" y="40" width="25" height="15"/>
+          <rect x="480" y="85" width="22" height="115"/>
+          <rect x="507" y="65" width="35" height="135"/>
+          <rect x="547" y="95" width="18" height="105"/>
+          <rect x="570" y="75" width="28" height="125"/>
+          <rect x="603" y="55" width="40" height="145"/>
+          <rect x="648" y="90" width="22" height="110"/>
+          <rect x="675" y="70" width="30" height="130"/>
+          <!-- Lake Michigan suggestion -->
+          <rect x="0" y="170" width="800" height="30" fill="rgba(10,50,80,0.6)"/>
+        </svg>
+        <div class="service-area-dots">
+          <div class="pulse-ring">
+            <div class="pulse-center"></div>
+          </div>
+        </div>
+        <div class="map-label">📍 Serving All Chicagoland</div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-tile">
+        <span class="info-tile-icon">🚐</span>
+        <div class="info-tile-title">Mobile Service</div>
+        <div class="info-tile-body">We drive to your location. No towing required.</div>
+      </div>
+      <div class="info-tile">
+        <span class="info-tile-icon">⚡</span>
+        <div class="info-tile-title">Same-Day Available</div>
+        <div class="info-tile-body">Fast turnaround to get you back on the road quickly.</div>
+      </div>
+      <div class="info-tile">
+        <span class="info-tile-icon">🛡️</span>
+        <div class="info-tile-title">60-Day Warranty</div>
+        <div class="info-tile-body">Every job covered. We stand behind our work.</div>
+      </div>
+      <div class="info-tile">
+        <span class="info-tile-icon">💸</span>
+        <div class="info-tile-title">Save Thousands</div>
+        <div class="info-tile-body">Fraction of dealer cost. Keep more money in your pocket.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES / RATES -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-label">Transparent Pricing</div>
+    <h2 class="section-title">Flat-Rate Service, No Surprises</h2>
+    <p class="section-body">Diagnostics, OEM parts, installation, and warranty — all included in one simple price.</p>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-car">🚗</div>
+      <div class="pricing-model">Toyota Prius</div>
+      <div class="pricing-years">2004 – 2015 models</div>
+      <div class="pricing-amount">$449</div>
+      <div class="pricing-note">Everything included</div>
+      <ul class="pricing-includes">
+        <li>Professional diagnostics</li>
+        <li>OEM-grade battery cells</li>
+        <li>Full installation</li>
+        <li>60-day warranty</li>
+        <li>Mobile service</li>
+      </ul>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="pricing-car">🚙</div>
+      <div class="pricing-model">Toyota Camry Hybrid</div>
+      <div class="pricing-years">2007 – 2011 models</div>
+      <div class="pricing-amount">$549</div>
+      <div class="pricing-note">Everything included</div>
+      <ul class="pricing-includes">
+        <li>Professional diagnostics</li>
+        <li>OEM-grade battery cells</li>
+        <li>Full installation</li>
+        <li>60-day warranty</li>
+        <li>Mobile service</li>
+      </ul>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-car">🏎️</div>
+      <div class="pricing-model">Lexus Hybrids</div>
+      <div class="pricing-years">CT200h · ES300h</div>
+      <div class="pricing-amount" style="font-size: 2rem; padding-top: 0.4rem;">Call for Quote</div>
+      <div class="pricing-note">Starting at $449</div>
+      <ul class="pricing-includes">
+        <li>Professional diagnostics</li>
+        <li>OEM-grade battery cells</li>
+        <li>Full installation</li>
+        <li>60-day warranty</li>
+        <li>Mobile service</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="diag-card">
+    <div class="diag-info">
+      <div class="diag-emoji">🔍</div>
+      <div>
+        <div class="diag-title">Professional Mobile Diagnostic</div>
+        <div class="diag-desc">Not sure what's wrong? Start here — full hybrid system scan, on-site at your car.</div>
+      </div>
+    </div>
+    <div class="diag-price">$49</div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Simple as a Phone Call</h2>
+    <p class="section-body" style="color: rgba(245,243,239,0.6); line-height:1.7; margin-top: 0.8rem;">Four steps from warning light to back on the road — usually within 24 hours.</p>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">📞</div>
+      <div class="step-title">Call or Text</div>
+      <div class="step-body">Reach us for a free consultation. Tell us your car model, year, and what warning lights you're seeing.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">🔍</div>
+      <div class="step-title">Mobile Diagnostic</div>
+      <div class="step-body">We come to your Chicago location and perform a full hybrid battery system scan to confirm the issue.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">🔋</div>
+      <div class="step-title">Reconditioning</div>
+      <div class="step-body">We recondition or replace your battery pack with OEM-grade cells, professionally installed on the spot.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">🚀</div>
+      <div class="step-title">Back on the Road</div>
+      <div class="step-body">Your hybrid is back to full performance with a 60-day warranty and thousands saved vs. the dealer.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div id="cta">
+  <div class="cta-content">
+    <h2 class="cta-title">See that battery light?<br>Don't wait.</h2>
+    <p class="cta-body">
+      The longer a degraded hybrid battery runs, the more damage it can cause. Call us today — the consultation is always free, and same-day service is usually available throughout Chicagoland.
+    </p>
+  </div>
+  <div class="cta-actions">
+    <a href="tel:8722229448" class="cta-phone">📲 (872) 222-9448</a>
+    <div class="cta-sub">Free consultation · Same-day available · Chicago & suburbs</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand"><span>Hybrid</span>Fix</div>
+  <div class="footer-info">
+    Chicago, IL · Serving all of Chicagoland<br>
+    Toyota &amp; Lexus Hybrid Battery Specialists
+  </div>
+  <div class="footer-copy">© 2026 Hybrid-Fix. All rights reserved.</div>
+</footer>
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a023d8e778cfe81a',t:'MTc3OTg3MjYxNQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
