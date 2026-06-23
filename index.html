@@ -8,14 +8,37 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
+    /* Hybrid battery palette: green (healthy) + blue (charged) on warm cream */
     --green: #1a9e5c;
     --green-light: #22c573;
     --green-dark: #0f5c35;
-    --black: #0a0a0a;
-    --offwhite: #f5f3ef;
-    --warm-gray: #e8e4de;
+    --blue: #2563eb;
+    --blue-light: #3b82f6;
+    --blue-soft: #dbeafe;
+    --green-soft: #d1fae5;
+    /* Semantic tokens — kept their original names so the rest of the CSS cascades cleanly.
+       Was: dark theme. Now: warm-cream theme. */
+    --black: #fafaf7;          /* page background — warm cream (was near-black) */
+    --offwhite: #1a1a1a;        /* primary text — near-black (was off-white) */
+    --warm-gray: #f0ede6;       /* soft surface */
     --text-muted: #6b6660;
+    --surface: #ffffff;
+    --border: #e7e3da;
     --accent-yellow: #f0c14b;
+  }
+
+  /* Battery-indicator accents */
+  .accent-blue { color: var(--blue) !important; }
+  .accent-blue-light { color: var(--blue-light) !important; }
+  .badge-blue {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border: 1px solid rgba(37,99,235,0.25);
+  }
+  .badge-green {
+    background: var(--green-soft);
+    color: var(--green-dark);
+    border: 1px solid rgba(26,158,92,0.30);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,9 +57,9 @@
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
     padding: 1.2rem 4rem;
-    background: rgba(10,10,10,0.85);
+    background: rgba(250,250,247,0.85);
     backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(26,26,26,0.10);
   }
 
   .nav-logo {
@@ -69,7 +92,7 @@
   }
 
   .nav-links a {
-    color: rgba(245,243,239,0.65);
+    color: rgba(26,26,26,0.65);
     text-decoration: none;
     font-size: 0.85rem;
     font-weight: 500;
@@ -82,13 +105,13 @@
 
   .nav-cta {
     background: var(--green);
-    color: var(--offwhite) !important;
+    color: #ffffff !important;
     padding: 0.55rem 1.3rem;
     border-radius: 4px;
     transition: background 0.2s !important;
   }
 
-  .nav-cta:hover { background: var(--green-light) !important; color: var(--black) !important; }
+  .nav-cta:hover { background: var(--green-light) !important; color: #ffffff !important; }
 
   /* ── HERO ── */
   #hero {
@@ -104,15 +127,16 @@
   .hero-bg {
     position: absolute; inset: 0;
     background:
-      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(26,158,92,0.15) 0%, transparent 65%),
-      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(26,158,92,0.08) 0%, transparent 60%);
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(37,99,235,0.10) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(26,158,92,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 50% at 90% 90%, rgba(37,99,235,0.06) 0%, transparent 55%);
   }
 
   .hero-grid-lines {
     position: absolute; inset: 0;
     background-image:
-      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      linear-gradient(rgba(26,26,26,0.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,26,26,0.10) 1px, transparent 1px);
     background-size: 60px 60px;
   }
 
@@ -128,8 +152,8 @@
 
   .hero-badge {
     display: inline-flex; align-items: center; gap: 0.5rem;
-    background: rgba(26,158,92,0.15);
-    border: 1px solid rgba(26,158,92,0.35);
+    background: var(--green-soft);
+    border: 1px solid rgba(26,158,92,0.30);
     color: var(--green-light);
     font-size: 0.78rem;
     font-weight: 700;
@@ -155,7 +179,7 @@
 
   .hero-subtitle {
     font-size: 1.1rem;
-    color: rgba(245,243,239,0.65);
+    color: rgba(26,26,26,0.65);
     line-height: 1.7;
     max-width: 500px;
     margin-bottom: 2.5rem;
@@ -178,7 +202,7 @@
     display: inline-flex; align-items: center; gap: 0.5rem;
   }
 
-  .btn-primary:hover { background: var(--green-light); color: var(--black); transform: translateY(-2px); }
+  .btn-primary:hover { background: var(--green-light); color: #ffffff; transform: translateY(-2px); }
 
   .btn-ghost {
     color: var(--offwhite);
@@ -186,7 +210,7 @@
     font-weight: 600;
     font-size: 0.9rem;
     display: inline-flex; align-items: center; gap: 0.4rem;
-    border-bottom: 1px solid rgba(245,243,239,0.3);
+    border-bottom: 1px solid rgba(26,26,26,0.3);
     padding-bottom: 2px;
     transition: border-color 0.2s, color 0.2s;
   }
@@ -197,7 +221,7 @@
     display: flex; gap: 2.5rem;
     margin-top: 3.5rem;
     padding-top: 2.5rem;
-    border-top: 1px solid rgba(255,255,255,0.08);
+    border-top: 1px solid rgba(26,26,26,0.10);
   }
 
   .stat-num {
@@ -223,8 +247,8 @@
   }
 
   .battery-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.09);
+    background: rgba(26,26,26,0.10);
+    border: 1px solid rgba(26,26,26,0.12);
     border-radius: 20px;
     padding: 2.5rem;
     width: 100%;
@@ -249,7 +273,7 @@
   .battery-icon {
     position: relative;
     width: 60px; height: 30px;
-    border: 2px solid rgba(255,255,255,0.3);
+    border: 2px solid rgba(26,26,26,0.3);
     border-radius: 5px;
     display: flex; align-items: center; padding: 3px;
     gap: 2px;
@@ -260,7 +284,7 @@
     position: absolute; right: -8px; top: 50%;
     transform: translateY(-50%);
     width: 5px; height: 12px;
-    background: rgba(255,255,255,0.3);
+    background: rgba(26,26,26,0.3);
     border-radius: 0 2px 2px 0;
   }
 
@@ -271,8 +295,9 @@
     animation: flicker 3s ease-in-out infinite;
   }
 
-  .battery-cell:nth-child(2) { animation-delay: 0.3s; }
-  .battery-cell:nth-child(3) { opacity: 0.3; background: rgba(240,193,75,0.6); animation: none; }
+  .battery-cell:nth-child(1) { background: var(--green-light); }
+  .battery-cell:nth-child(2) { background: var(--blue-light); animation-delay: 0.3s; }
+  .battery-cell:nth-child(3) { opacity: 0.45; background: rgba(240,193,75,0.7); animation: none; }
 
   @keyframes flicker {
     0%, 100% { opacity: 1; }
@@ -296,13 +321,13 @@
 
   .diag-name {
     font-size: 0.82rem;
-    color: rgba(245,243,239,0.6);
+    color: rgba(26,26,26,0.6);
     font-weight: 500;
   }
 
   .diag-bar-wrap {
     flex: 1; margin: 0 1rem;
-    height: 4px; background: rgba(255,255,255,0.08);
+    height: 4px; background: rgba(26,26,26,0.10);
     border-radius: 4px; overflow: hidden;
   }
 
@@ -363,7 +388,7 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(245,243,239,0.7);
+    color: rgba(26,26,26,0.7);
     display: inline-flex; align-items: center; gap: 0.8rem;
   }
 
@@ -395,7 +420,7 @@
   }
 
   .section-body {
-    color: rgba(245,243,239,0.65);
+    color: rgba(26,26,26,0.65);
     line-height: 1.8;
     font-size: 1rem;
     margin-bottom: 1.5rem;
@@ -408,7 +433,7 @@
     border-radius: 0 8px 8px 0;
     margin-top: 2rem;
     font-size: 0.95rem;
-    color: rgba(245,243,239,0.8);
+    color: rgba(26,26,26,0.8);
     font-style: italic;
   }
 
@@ -422,7 +447,7 @@
   .feature-list li {
     display: flex; align-items: center; gap: 0.8rem;
     font-size: 0.95rem;
-    color: rgba(245,243,239,0.8);
+    color: rgba(26,26,26,0.8);
   }
 
   .check {
@@ -443,8 +468,8 @@
   }
 
   .map-card {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(26,26,26,0.10);
+    border: 1px solid rgba(26,26,26,0.10);
     border-radius: 16px;
     overflow: hidden;
     height: 220px;
@@ -466,7 +491,7 @@
 
   .map-label {
     position: absolute; top: 1rem; left: 1rem;
-    background: rgba(10,10,10,0.8);
+    background: rgba(250,250,247,0.8);
     border: 1px solid rgba(26,158,92,0.4);
     border-radius: 6px;
     padding: 0.4rem 0.8rem;
@@ -515,8 +540,8 @@
   }
 
   .info-tile {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(26,26,26,0.10);
+    border: 1px solid rgba(26,26,26,0.10);
     border-radius: 12px;
     padding: 1.4rem;
   }
@@ -542,9 +567,9 @@
   /* ── SERVICES / RATES ── */
   #services {
     padding: 8rem 4rem;
-    background: rgba(255,255,255,0.015);
-    border-top: 1px solid rgba(255,255,255,0.05);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    background: rgba(26,26,26,0.04);
+    border-top: 1px solid rgba(26,26,26,0.10);
+    border-bottom: 1px solid rgba(26,26,26,0.10);
   }
 
   .services-header {
@@ -565,8 +590,8 @@
   }
 
   .pricing-card {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(26,26,26,0.10);
+    border: 1px solid rgba(26,26,26,0.10);
     border-radius: 18px;
     padding: 2.2rem;
     position: relative;
@@ -633,7 +658,7 @@
 
   .pricing-includes li {
     font-size: 0.82rem;
-    color: rgba(245,243,239,0.7);
+    color: rgba(26,26,26,0.7);
     display: flex; align-items: center; gap: 0.5rem;
   }
 
@@ -686,8 +711,8 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(26,26,26,0.10);
+    border: 1px solid rgba(26,26,26,0.10);
     border-radius: 18px;
     overflow: hidden;
   }
@@ -699,12 +724,12 @@
     transition: background 0.2s;
   }
 
-  .step:hover { background: rgba(255,255,255,0.03); }
+  .step:hover { background: rgba(26,26,26,0.10); }
 
   .step-num {
     font-family: 'DM Serif Display', serif;
     font-size: 4rem;
-    color: rgba(255,255,255,0.06);
+    color: rgba(26,26,26,0.10);
     line-height: 1;
     margin-bottom: 1rem;
   }
@@ -758,7 +783,7 @@
   }
 
   .cta-body {
-    color: rgba(245,243,239,0.75);
+    color: rgba(26,26,26,0.75);
     font-size: 1rem;
     max-width: 460px;
     line-height: 1.7;
@@ -783,13 +808,13 @@
 
   .cta-sub {
     font-size: 0.8rem;
-    color: rgba(245,243,239,0.5);
+    color: rgba(26,26,26,0.5);
     text-align: right;
   }
 
   /* ── FOOTER ── */
   footer {
-    border-top: 1px solid rgba(255,255,255,0.07);
+    border-top: 1px solid rgba(26,26,26,0.10);
     padding: 3rem 4rem;
     display: flex;
     align-items: center;
@@ -1131,7 +1156,7 @@
   <div class="process-header">
     <div class="section-label">How It Works</div>
     <h2 class="section-title">Simple as a Phone Call</h2>
-    <p class="section-body" style="color: rgba(245,243,239,0.6); line-height:1.7; margin-top: 0.8rem;">Four steps from warning light to back on the road — usually within 24 hours.</p>
+    <p class="section-body" style="color: rgba(26,26,26,0.6); line-height:1.7; margin-top: 0.8rem;">Four steps from warning light to back on the road — usually within 24 hours.</p>
   </div>
 
   <div class="steps-grid">
